@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enzo Viva la Plata</title>
+  <style>
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 960px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 961px) {
+      .app-shell {
+        height: 92dvh;
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    /* ================= PANTALLA DE INICIO ================= */
+    .welcome-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      background: radial-gradient(circle at top right, #eef2ff 0%, #ffffff 55%, #f8fafc 100%);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .welcome-screen.hidden {
+      display: none;
+    }
+
+    .brand-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.3);
+    }
+
+    .welcome-title {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      max-width: 600px;
+    }
+
+    .welcome-subtitle {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 34px;
+    }
+
+    .btn-start {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 15px 38px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-start:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.34);
+    }
+
+    .btn-start:active {
+      transform: translateY(0);
+    }
+
+    .welcome-note {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= INTERFAZ DE CHAT ================= */
+    .chat-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .chat-screen.hidden {
+      display: none;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .header-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-info {
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+
+    .messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #f8fafc;
+      scroll-behavior: smooth;
+    }
+
+    .messages-container::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .messages-container::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 86%;
+      animation: slideUp 0.22s ease;
+    }
+
+    @media (max-width: 600px) {
+      .message-row {
+        max-width: 94%;
+      }
+    }
+
+    .message-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-row.ai {
+      align-self: flex-start;
+    }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .message-row.ai .msg-avatar {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .message-row.user .msg-avatar {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .message-bubble {
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .message-row.user .message-bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    .message-row.ai .message-bubble {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .message-row.error .message-bubble {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .message-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      opacity: 0.78;
+    }
+
+    .message-content pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 10px 0;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .message-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .message-row.ai .message-content :not(pre) > code {
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #3730a3;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.4;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .chat-input-area {
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 8px 8px 8px 14px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .chat-form:focus-within {
+      background: var(--bg-surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .message-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      max-height: 140px;
+      padding: 6px 0;
+    }
+
+    .message-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-send {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.15s ease, opacity 0.18s ease;
+    }
+
+    .btn-send:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-send:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PANTALLA DE INICIO -->
+    <section id="welcome-screen" class="welcome-screen">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+        </svg>
+      </div>
+      <h1 class="welcome-title">Enzo Viva la Plata</h1>
+      <p class="welcome-subtitle">
+        Tu asistente de Inteligencia Artificial listo para responder preguntas, ayudarte a estudiar, programar o crear ideas en segundos.
+      </p>
+      <button id="start-btn" class="btn-start" type="button">
+        <span>Iniciar</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+      <p class="welcome-note">Impulsado por Google Gemini</p>
+    </section>
+
+    <!-- INTERFAZ DE CHAT -->
+    <section id="chat-screen" class="chat-screen hidden">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="header-avatar" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+          </div>
+          <div class="header-info">
+            <h1 class="header-title">Enzo Viva la Plata</h1>
+            <div class="header-status">
+              <span class="status-dot"></span>
+              <span>En línea</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="clear-chat-btn" class="icon-btn" type="button" title="Limpiar conversación" aria-label="Limpiar conversación">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
+      </header>
+
+      <main id="messages-container" class="messages-container" aria-live="polite"></main>
+
+      <footer class="chat-input-area">
+        <form id="chat-form" class="chat-form">
+          <textarea
+            id="message-input"
+            class="message-input"
+            rows="1"
+            placeholder="Escribí tu mensaje acá..."
+            autocomplete="off"
+          ></textarea>
+          <button id="send-btn" class="btn-send" type="submit" aria-label="Enviar mensaje">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const AI_DISPLAY_NAME = "Enzo Viva la Plata";
+      const API_ENDPOINT = "/.netlify/functions/chat";
+
+      let chatHistory = [];
+      let isWaitingResponse = false;
+
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const chatScreen = document.getElementById("chat-screen");
+      const startBtn = document.getElementById("start-btn");
+      const messagesContainer = document.getElementById("messages-container");
+      const chatForm = document.getElementById("chat-form");
+      const messageInput = document.getElementById("message-input");
+      const sendBtn = document.getElementById("send-btn");
+      const clearChatBtn = document.getElementById("clear-chat-btn");
+
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatMessageText(rawText) {
+        let safe = escapeHTML(rawText);
+
+        const codeBlockRegex = new RegExp("\\x60\\x60\\x60(?:[a-zA-Z0-9_-]+)?\\n?([\\s\\S]*?)\\x60\\x60\\x60", "g");
+        safe = safe.replace(codeBlockRegex, (_, code) => {
+          return "<pre><code>" + code.trim() + "</code></pre>";
+        });
+
+        const inlineCodeRegex = new RegExp("\\x60([^\\x60]+)\\x60", "g");
+        safe = safe.replace(inlineCodeRegex, "<code>$1</code>");
+
+        safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        safe = safe.replace(/\n/g, "<br>");
+
+        return safe;
+      }
+
+      function scrollToBottom() {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function appendMessage(role, text, isError = false) {
+        const row = document.createElement("div");
+        row.className = "message-row " + role + (isError ? " error" : "");
+
+        const avatar = document.createElement("div");
+        avatar.className = "msg-avatar";
+        avatar.textContent = role === "user" ? "Vos" : "IA";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+
+        const meta = document.createElement("div");
+        meta.className = "message-meta";
+        meta.textContent = role === "user" ? "Vos" : AI_DISPLAY_NAME;
+
+        const content = document.createElement("div");
+        content.className = "message-content";
+        content.innerHTML = role === "user"
+          ? escapeHTML(text).replace(/\n/g, "<br>")
+          : formatMessageText(text);
+
+        bubble.appendChild(meta);
+        bubble.appendChild(content);
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        messagesContainer.appendChild(row);
+
+        scrollToBottom();
+        return row;
+      }
+
+      function appendTypingIndicator() {
+        const row = document.createElement("div");
+        row.className = "message-row ai";
+        row.id = "typing-indicator";
+
+        const avatar = document.createElement("div");
+        avatar.className = "msg-avatar";
+        avatar.textContent = "IA";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+        bubble.innerHTML =
+          '<div class="message-meta">' + escapeHTML(AI_DISPLAY_NAME) + "</div>" +
+          '<div class="typing-dots" aria-label="La IA está escribiendo"><span></span><span></span><span></span></div>';
+
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        messagesContainer.appendChild(row);
+        scrollToBottom();
+      }
+
+      function removeTypingIndicator() {
+        const indicator = document.getElementById("typing-indicator");
+        if (indicator) indicator.remove();
+      }
+
+      function initWelcomeMessage() {
+        messagesContainer.innerHTML = "";
+        chatHistory = [];
+        appendMessage("ai", "¡Hola! Soy tu asistente con Inteligencia Artificial. ¿En qué te puedo ayudar hoy?");
+      }
+
+      async function sendMessage(userText) {
+        isWaitingResponse = true;
+        sendBtn.disabled = true;
+
+        appendMessage("user", userText);
+        chatHistory.push({
+          role: "user",
+          parts: [{ text: userText }]
+        });
+
+        appendTypingIndicator();
+
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: chatHistory })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "Error del servidor (" + response.status + ")");
+          }
+
+          removeTypingIndicator();
+          appendMessage("ai", data.reply);
+
+          chatHistory.push({
+            role: "model",
+            parts: [{ text: data.reply }]
+          });
+        } catch (error) {
+          removeTypingIndicator();
+          chatHistory.pop();
+          appendMessage(
+            "ai",
+            "No se pudo conectar con la IA.\nDetalle: " + error.message,
+            true
+          );
+        } finally {
+          isWaitingResponse = false;
+          sendBtn.disabled = false;
+          messageInput.focus();
+        }
+      }
+
+      function autoResizeTextarea() {
+        messageInput.style.height = "auto";
+        messageInput.style.height = Math.min(messageInput.scrollHeight, 140) + "px";
+      }
+
+      startBtn.addEventListener("click", () => {
+        welcomeScreen.classList.add("hidden");
+        chatScreen.classList.remove("hidden");
+        initWelcomeMessage();
+        messageInput.focus();
+      });
+
+      chatForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (isWaitingResponse) return;
+
+        const text = messageInput.value.trim();
+        if (!text) return;
+
+        messageInput.value = "";
+        autoResizeTextarea();
+        sendMessage(text);
+      });
+
+      messageInput.addEventListener("input", autoResizeTextarea);
+
+      messageInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      clearChatBtn.addEventListener("click", () => {
+        if (isWaitingResponse) return;
+        initWelcomeMessage();
+      });
+    })();
+  </script>
+</body>
+</html>
